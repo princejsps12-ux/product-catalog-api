@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: product-catalog-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      # Set this in the Render dashboard to the Neon connection string.
+      - key: DATABASE_URL
+        sync: false
+      # Neon's pooled endpoint runs PgBouncer in transaction mode; disabling
+      # asyncpg's prepared-statement cache keeps the app safe behind it.
+      - key: DB_STATEMENT_CACHE_SIZE
+        value: "0"
