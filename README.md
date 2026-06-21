@@ -6,6 +6,15 @@ pages and correct while the dataset changes underneath the reader.
 
 Built with FastAPI, asyncpg, and PostgreSQL (Neon-friendly).
 
+## Live demo
+
+- API: <https://product-catalog-api-irlc.onrender.com>
+- Browsable UI: <https://product-catalog-api-irlc.onrender.com/ui/>
+- Interactive docs: <https://product-catalog-api-irlc.onrender.com/docs>
+
+> Hosted on Render's free tier, which sleeps after inactivity — the first
+> request can take ~50s to wake the instance (and the Neon database) up.
+
 ## Why keyset pagination
 
 The whole design is driven by two requirements: deep pages must stay fast, and
